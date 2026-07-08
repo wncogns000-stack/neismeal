@@ -1,4 +1,8 @@
-const BASE_URL = "/api";
+const BASE_URL =
+  typeof window !== "undefined"
+    ? new URL("/api", window.location.origin).toString().replace(/\/$/, "")
+    : "http://localhost/api";
+
 export const NEIS_API_KEY = "3aeace82f952472ab2151a44cf0e736b";
 
 export class NeisApiError extends Error {
